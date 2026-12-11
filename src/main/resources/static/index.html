@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Manager</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>📚 Library Manager</h1>
+    <nav>
+        <button class="tab active" data-tab="books">Books</button>
+        <button class="tab" data-tab="members">Members</button>
+        <button class="tab" data-tab="loans">Loans</button>
+    </nav>
+</header>
+
+<main>
+    <!-- Message bar: shows success and error messages from the API -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- ===================== BOOKS ===================== -->
+    <section id="books" class="panel">
+        <div class="card">
+            <h2>Add a book</h2>
+            <form id="book-form" class="form-grid">
+                <label>Title <input name="title" required></label>
+                <label>Author <input name="author" required></label>
+                <label>ISBN (10 or 13 digits) <input name="isbn" required></label>
+                <label>Published year <input name="publishedYear" type="number"></label>
+                <label>Copies <input name="totalCopies" type="number" min="1" value="1" required></label>
+                <button type="submit" class="primary">Add book</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h2>All books</h2>
+                <form id="search-form" class="search">
+                    <input name="search" placeholder="Search title or author">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Year</th><th>Available</th><th></th></tr>
+                </thead>
+                <tbody id="book-rows"></tbody>
+            </table>
+            <div class="pager">
+                <button id="prev-page">‹ Previous</button>
+                <span id="page-info"></span>
+                <button id="next-page">Next ›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MEMBERS ===================== -->
+    <section id="members" class="panel hidden">
+        <div class="card">
+            <h2>Add a member</h2>
+            <form id="member-form" class="form-grid">
+                <label>Name <input name="name" required></label>
+                <label>Email <input name="email" type="email" required></label>
+                <label>Phone (10 digits) <input name="phone"></label>
+                <button type="submit" class="primary">Add member</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>All members</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th></th></tr></thead>
+                <tbody id="member-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================== LOANS ===================== -->
+    <section id="loans" class="panel hidden">
+        <div class="card">
+            <h2>Borrow a book</h2>
+            <form id="borrow-form" class="form-grid">
+                <label>Member <select name="memberId" id="borrow-member" required></select></label>
+                <label>Book <select name="bookId" id="borrow-book" required></select></label>
+                <button type="submit" class="primary">Borrow</button>
+            </form>
+        </div>
+        <div class="card">
+            <div class="card-head">
+                <h2>Loans of a member</h2>
+                <select id="history-member"></select>
+            </div>
+            <table>
+                <thead><tr><th>Loan</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Fine (₹)</th><th>Status</th><th></th></tr></thead>
+                <tbody id="loan-rows"></tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Overdue loans</h2>
+            <table>
+                <thead><tr><th>Loan</th><th>Book</th><th>Member</th><th>Due</th></tr></thead>
+                <tbody id="overdue-rows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>Spring Boot REST API · <a href="swagger-ui.html">API docs (Swagger)</a></footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
